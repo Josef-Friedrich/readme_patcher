@@ -1,10 +1,12 @@
 import os
 import typing
 
+import requests
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import filters, functions
 from .badge import Badge
+from .github import InvalidGithubUrlError
 
 if typing.TYPE_CHECKING:
     from .project import Project
@@ -32,7 +34,7 @@ def setup_environment(project: "Project") -> Environment:
             try:
                 github = project.github
                 environment.globals.update(github=github)
-            except Exception:
+            except (requests.RequestException, InvalidGithubUrlError):
                 pass
 
     environment.globals.update(badge=Badge(project))

@@ -9,6 +9,14 @@ if typing.TYPE_CHECKING:
     from .py_project import SimplePyProject
 
 
+class GithubRepositoryNotFoundError(Exception):
+    pass
+
+
+class PyProjectNotFoundError(Exception):
+    pass
+
+
 class Badge:
     project: Project
 
@@ -18,13 +26,13 @@ class Badge:
     @cached_property
     def _github(self) -> GithubRepository:
         if not self.project.github:
-            raise Exception("No github repo found")
+            raise GithubRepositoryNotFoundError("No github repo found")
         return self.project.github
 
     @cached_property
     def _py_project(self) -> SimplePyProject:
         if not self.project.py_project:
-            raise Exception("No pyproject.toml")
+            raise PyProjectNotFoundError("No pyproject.toml")
         return self.project.py_project
 
     def _linked_image(self, image: str, link: str, alt: str | None = None) -> str:

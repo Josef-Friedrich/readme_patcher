@@ -20,8 +20,8 @@ def get_path(rel_path: str) -> str:
 
 
 def read_file_content(rel_path: str) -> str:
-    file = open(get_path(rel_path), "r")
-    return file.read()
+    with open(get_path(rel_path)) as file:
+        return file.read()
 
 
 responses.get(

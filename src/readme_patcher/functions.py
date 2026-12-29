@@ -14,7 +14,13 @@ from jinja2.runtime import Context
 
 
 def read_cli_output(command: str, strip_whitespaces: bool = True) -> str:
-    result = subprocess.run(command, capture_output=True, text=True, shell=True)
+    result = subprocess.run(
+        command,
+        check=False,
+        capture_output=True,
+        text=True,
+        shell=True,
+    )
     output = result.stdout + result.stderr
     # clean ansi codes
     output = re.sub(r"\x1b.*?m", "", output)
@@ -32,8 +38,8 @@ def read_func_output(function_spec: str) -> str:
 @pass_context
 def read_file_content(context: Context, path: str) -> str:
     project = context.get("project")
-    file = open(os.path.join(project.base_dir, path), "r")
-    return file.read()
+    with open(os.path.join(project.base_dir, path)) as file:
+        return file.read()
 
 
 collection: dict[str, Callable[..., Any]] = {

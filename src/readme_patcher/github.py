@@ -14,10 +14,14 @@ class GithubRepository(TypedDict):
     description: str
 
 
+class InvalidGithubUrlError(Exception):
+    pass
+
+
 def request_github_api(url: str) -> GithubRepository:
     match = re.match(".*github\\.com/([^/]*/[^/]*).*", url)
     if not match:
-        raise Exception("Wrong github URL.")
+        raise InvalidGithubUrlError("Wrong github URL.")
     response = requests.get(f"https://api.github.com/repos/{match[1]}")
     response.raise_for_status()
     return response.json()
