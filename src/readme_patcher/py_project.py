@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from functools import cached_property
-from typing import Any, Dict
+from typing import Any
 
 from pyproject_parser import PyProject
 
@@ -16,7 +16,7 @@ class SimplePyProject:
         self.py_project = py_project
 
     @cached_property
-    def _project(self) -> Dict[str, Any] | None:
+    def _project(self) -> dict[str, Any] | None:
         if (
             self.py_project.tool
             and "poetry" in self.py_project.tool

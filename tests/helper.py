@@ -2,7 +2,6 @@ import json
 import os
 import tempfile
 from pathlib import Path
-from typing import Optional
 
 import responses
 
@@ -35,7 +34,7 @@ activate_requests_mock = responses.activate
 project_test_files_folder = Project(TEST_FILES_FOLDER)
 
 
-def patch(src: str, variables: Optional[Variables] = None) -> str:
+def patch(src: str, variables: Variables | None = None) -> str:
     tmp = get_tmp_file_path()
     project_test_files_folder.patch_file(src=src, dest=tmp, variables=variables)
     return read_file_content(tmp)

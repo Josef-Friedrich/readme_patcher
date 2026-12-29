@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from functools import cached_property
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from jinja2 import Environment
 from pyproject_parser import PyProject
@@ -41,7 +41,7 @@ class Project:
         return None
 
     @cached_property
-    def py_project_config(self) -> Dict[str, Any] | None:
+    def py_project_config(self) -> dict[str, Any] | None:
         if self._py_project and "readme_patcher" in self._py_project.tool:
             return self._py_project.tool["readme_patcher"]
         return None
@@ -53,12 +53,12 @@ class Project:
         return None
 
     def patch_file(
-        self, src: str, dest: str, variables: Optional[Variables] = None
+        self, src: str, dest: str, variables: Variables | None = None
     ) -> str:
         return File(project=self, src=src, dest=dest, variables=variables).patch()
 
-    def _patch_files_specified_in_toml(self, config: Dict[str, Any]) -> List[str]:
-        rendered: List[str] = []
+    def _patch_files_specified_in_toml(self, config: dict[str, Any]) -> list[str]:
+        rendered: list[str] = []
         for file_config in config["file"]:
             file = File(project=self, config=file_config)
             rendered.append(file.patch())
@@ -71,7 +71,7 @@ class Project:
     def _patch_default(self) -> str:
         return File(project=self, src="README_template.rst", dest="README.rst").patch()
 
-    def patch(self) -> List[str]:
+    def patch(self) -> list[str]:
         config = self.py_project_config
         if config:
             return self._patch_files_specified_in_toml(config)

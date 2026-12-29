@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 import typing
-from typing import Dict, Optional, TypedDict
+from typing import TypedDict
 
 from jinja2 import Template
 
@@ -34,27 +34,27 @@ class Replacement:
 class FileConfig(TypedDict):
     src: str
     dest: str
-    variables: Optional[Dict[str, str]]
+    variables: dict[str, str] | None
 
 
-Variables = Dict[str, str]
+Variables = dict[str, str]
 
 
 class File:
     """A file to patch."""
 
-    project: "Project"
+    project: Project
     src: str
     dest: str
-    variables: Optional[Variables] = None
+    variables: Variables | None = None
 
     def __init__(
         self,
-        project: "Project",
-        src: Optional[str] = None,
-        dest: Optional[str] = None,
-        variables: Optional[Variables] = None,
-        config: Optional[FileConfig] = None,
+        project: Project,
+        src: str | None = None,
+        dest: str | None = None,
+        variables: Variables | None = None,
+        config: FileConfig | None = None,
     ) -> None:
         self.project = project
         if config:
@@ -70,18 +70,18 @@ class File:
             self.variables = variables
 
     def _setup_template(self) -> Template:
-        variables: Dict[str, str] = {}
+        variables: dict[str, str] = {}
         if self.variables:
             for k, v in self.variables.items():
                 variables[k] = Replacement(v).get()
 
         template = self.project.template_env.get_template(self.src)
         template.globals.update(variables)
-        return template  #
+        return template
 
     def patch(self) -> str:
         if config.args.verbosity > 0:
-            print("Patch file dest: {} src: {}".format(self.src, self.dest))
+            print(f"Patch file dest: {self.src} src: {self.dest}")
         template = self._setup_template()
 
         rendered = template.render()

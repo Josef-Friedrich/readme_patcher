@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import typing
 from functools import cached_property
-from typing import Optional
 
 if typing.TYPE_CHECKING:
     from .github import GithubRepository
@@ -11,24 +10,24 @@ if typing.TYPE_CHECKING:
 
 
 class Badge:
-    project: "Project"
+    project: Project
 
-    def __init__(self, project: "Project") -> None:
+    def __init__(self, project: Project) -> None:
         self.project = project
 
     @cached_property
-    def _github(self) -> "GithubRepository":
+    def _github(self) -> GithubRepository:
         if not self.project.github:
             raise Exception("No github repo found")
         return self.project.github
 
     @cached_property
-    def _py_project(self) -> "SimplePyProject":
+    def _py_project(self) -> SimplePyProject:
         if not self.project.py_project:
             raise Exception("No pyproject.toml")
         return self.project.py_project
 
-    def _linked_image(self, image: str, link: str, alt: Optional[str] = None) -> str:
+    def _linked_image(self, image: str, link: str, alt: str | None = None) -> str:
         markup = f".. image:: {image}\n" + f"    :target: {link}\n"
         if alt:
             markup += f"    :alt: {alt}\n"
@@ -43,7 +42,7 @@ class Badge:
         )
 
     def github_workflow(
-        self, workflow: str = "tests", alt: Optional[str] = "Tests"
+        self, workflow: str = "tests", alt: str | None = "Tests"
     ) -> str:
         url = f"https://github.com/{self._github['full_name']}/actions/workflows/{workflow}.yml"
         return self._linked_image(url + "/badge.svg", url, alt)

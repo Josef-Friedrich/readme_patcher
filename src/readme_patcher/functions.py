@@ -6,7 +6,8 @@ import importlib
 import os
 import re
 import subprocess
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from jinja2 import pass_context
 from jinja2.runtime import Context

@@ -10,7 +10,7 @@ from . import config
 from .config import setup_argument_parser
 
 
-def search_for_pyproject_toml() -> Optional[Path]:
+def search_for_pyproject_toml() -> Path | None:
     """
     https://stackoverflow.com/a/68994012
     """
@@ -35,6 +35,6 @@ def main() -> None:
         base_dir = os.getcwd()
 
     if config.args.verbosity > 0:
-        print("Found project in {}".format(base_dir))
+        print(f"Found project in {base_dir}")
 
     Project(base_dir).patch()

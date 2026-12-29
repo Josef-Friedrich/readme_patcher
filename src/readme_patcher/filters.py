@@ -5,7 +5,8 @@ https://jinja.palletsprojects.com/en/3.1.x/api/#custom-filters
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from jinja2.filters import do_indent
 

@@ -5,11 +5,11 @@ from tests.helper import activate_requests_mock, get_path, project, read_file_co
 
 def assert_patch_file(basename: str) -> None:
     rendered = project.patch_file(
-        src="badge/{}_template.rst".format(basename),
-        dest="badge/{}_tmp.rst".format(basename),
+        src=f"badge/{basename}_template.rst",
+        dest=f"badge/{basename}_tmp.rst",
     )
-    expected = read_file_content("project/badge/{}.rst".format(basename))
-    os.remove(get_path("project/badge/{}_tmp.rst".format(basename)))
+    expected = read_file_content(f"project/badge/{basename}.rst")
+    os.remove(get_path(f"project/badge/{basename}_tmp.rst"))
     assert rendered == expected
 
 

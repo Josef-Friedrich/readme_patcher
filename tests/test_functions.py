@@ -10,7 +10,7 @@ def test_cli() -> None:
 
 @activate_requests_mock
 def test_func() -> None:
-    assert patch("functions/func.rst") == "#{}#\n".format(os.getcwd())
+    assert patch("functions/func.rst") == f"#{os.getcwd()}#\n"
 
 
 @activate_requests_mock
