@@ -45,6 +45,5 @@ class SimplePyProject:
             return None
         if "repository" in self._project:
             return self._project["repository"]
-        if self._project["urls"] and self._project["urls"]["Repository"]:
-            return self._project["urls"]["Repository"]
-        return None
+        urls = self._project.get("urls") or {}
+        return urls.get("Repository") or urls.get("Source")

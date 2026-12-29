@@ -26,6 +26,10 @@ Global objects
 py_project
 ^^^^^^^^^^
 
+``py_project.repository`` uses the Poetry ``repository`` field or the
+``Repository`` (and, if absent, ``Source``) URL in ``[project.urls]``. It is
+``None`` if no repository URL is configured.
+
 .. code-block:: jinja
 
     {{ py_project.repository }}
